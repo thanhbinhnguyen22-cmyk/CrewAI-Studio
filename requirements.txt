@@ -1,6 +1,10 @@
 streamlit
 setuptools
 docker
+duckduckgo-search
+wikipedia
+pypdf
+youtube-transcript-api
 crewai
 crewai-tools
 embedchain
