@@ -1,5 +1,6 @@
 streamlit
 setuptools
+docker
 crewai
 crewai-tools
 embedchain
