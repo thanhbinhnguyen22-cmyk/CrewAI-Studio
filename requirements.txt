@@ -1,7 +1,8 @@
 streamlit
 setuptools
-crewai==0.105.0
-crewai-tools==0.36.0
+crewai
+crewai-tools
+embedchain
 litellm
 python-dotenv
 sqlalchemy
