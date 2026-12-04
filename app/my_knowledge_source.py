@@ -13,7 +13,7 @@ class MyKnowledgeSource:
                 created_at=None):
         self.id = id or "KS_" + rnd_id()
         self.name = name or "Knowledge Source 1"
-        self.source_type = source_type or "string"  # string, text_file, pdf, csv, excel, json, docling
+        self.source_type = source_type or "string"  # string, text_file, pdf, csv, excel, json, docx, docling
         self.source_path = source_path or ""  # For file-based sources
         self.content = content or ""  # For string-based sources
         self.metadata = metadata or {}
@@ -110,6 +110,14 @@ class MyKnowledgeSource:
                     chunk_size=self.chunk_size,
                     chunk_overlap=self.chunk_overlap
                 )
+            elif self.source_type == "docx":
+                from crewai.knowledge.source.docx_knowledge_source import DocxKnowledgeSource
+                return DocxKnowledgeSource(
+                    file_paths=[actual_path],
+                    metadata=self.metadata,
+                    chunk_size=self.chunk_size,
+                    chunk_overlap=self.chunk_overlap
+                )
             else:
                 raise ValueError(f"Unsupported knowledge source type: {self.source_type}")
 
@@ -148,6 +156,7 @@ class MyKnowledgeSource:
             "csv": t("knowledge.source_types.csv"),
             "excel": t("knowledge.source_types.excel"),
             "json": t("knowledge.source_types.json"),
+            "docx": t("knowledge.source_types.docx"),
             "docling": t("knowledge.source_types.docling")
         }
         
@@ -197,7 +206,8 @@ class MyKnowledgeSource:
                                 "pdf": "pdf", 
                                 "csv": "csv", 
                                 "excel": ["xlsx", "xls"], 
-                                "json": "json"
+                                "json": "json",
+                                "docx": "docx"
                             }
                             
                             file_type = upload_types.get(self.source_type)

@@ -166,7 +166,8 @@
       "csv": "Tệp CSV",
       "excel": "Tệp Excel",
       "json": "Tệp JSON",
-      "docling": "DocLing (URL hoặc tệp)"
+      "docling": "DocLing (URL hoặc tệp)",
+      "docx": "Tài liệu Word (.docx)"
     },
     "clear_help": "Thao tác này sẽ xóa toàn bộ kho tri thức trong TeamAI và các embedding đã lưu đệm",
     "help_name": "Tên nguồn tri thức",

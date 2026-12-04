@@ -166,7 +166,8 @@
       "csv": "CSV File",
       "excel": "Excel File",
       "json": "JSON File",
-      "docling": "DocLing (URL or file)"
+      "docling": "DocLing (URL or file)",
+      "docx": "Word Document (.docx)"
     },
     "clear_help": "This will clear all knowledge stores in TeamAI, removing cached embeddings",
     "help_name": "Name of this knowledge source",
