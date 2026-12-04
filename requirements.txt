@@ -21,3 +21,4 @@ langchain-openai
 langchain-groq
 langchain-anthropic
 langchain-ollama
+python-docx
