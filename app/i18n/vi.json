@@ -1,11 +1,11 @@
 {
   "language": {
     "select": "Ngôn ngữ",
-    "locked_while_running": "Không thể đổi ngôn ngữ khi Crew đang chạy"
+    "locked_while_running": "Không thể đổi ngôn ngữ khi Team đang chạy"
   },
   "page": {
-    "title": "CrewAI Studio",
-    "crews": "Đội ngũ (Crews)",
+    "title": "TeamAI Studio",
+    "crews": "Đội ngũ (Teams)",
     "tools": "Công cụ",
     "agents": "Tác nhân (Agents)",
     "tasks": "Nhiệm vụ (Tasks)",
@@ -17,24 +17,24 @@
   "button": {
     "create_agent": "Tạo Agent",
     "create_task": "Tạo Task",
-    "create_crew": "Tạo Crew",
+    "create_crew": "Tạo Team",
     "create_knowledge": "Tạo nguồn tri thức",
     "save": "Lưu",
     "edit": "Chỉnh sửa",
     "delete": "Xóa",
-    "run": "Chạy Crew!",
-    "stop": "Dừng Crew!",
+    "run": "Chạy Team!",
+    "stop": "Dừng Team!",
     "clear_console": "Xóa log console",
     "download": "Tải xuống",
     "upload": "Tải lên",
     "cancel": "Hủy",
-    "confirm_delete": "Chỉ xóa Crew",
-    "delete_with_items": "Xóa Crew + mục đã chọn",
+    "confirm_delete": "Chỉ xóa Team",
+    "delete_with_items": "Xóa Team + mục đã chọn",
     "open_printable": "Mở bản xem để in",
     "open_printable_complete": "Mở bản xem đầy đủ để in",
     "export_json": "Xuất toàn bộ ra JSON",
     "export_singlepage": "Xuất ứng dụng đơn trang",
-    "export_crew_json": "Xuất Crew ra JSON",
+    "export_crew_json": "Xuất Team ra JSON",
     "clear_knowledge": "Xóa toàn bộ kho tri thức"
   },
   "agent": {
@@ -59,9 +59,9 @@
     "invalid_tool": "Công cụ {name} không hợp lệ"
   },
   "crew": {
-    "title": "Crew: {name}",
-    "all_crews": "Tất cả Crew",
-    "none_defined": "Chưa có Crew nào được tạo.",
+    "title": "Team: {name}",
+    "all_crews": "Tất cả Team",
+    "none_defined": "Chưa có Team nào được tạo.",
     "name": "Tên (chỉ là định danh, không ảnh hưởng chức năng)",
     "process": "Quy trình",
     "process_sequential": "Tuần tự (Sequential)",
@@ -78,13 +78,13 @@
     "max_requests": "Số yêu cầu tối đa/phút",
     "async_tag": "(bất đồng bộ)",
     "knowledge_sources": "Nguồn tri thức",
-    "confirm_delete_title": "Xác nhận xóa toàn bộ Crew",
-    "confirm_delete_message": "Thao tác này sẽ xóa Crew đã chọn. Bạn có thể tùy chọn xóa kèm các Agent và Task liên quan.",
+    "confirm_delete_title": "Xác nhận xóa toàn bộ Team",
+    "confirm_delete_message": "Thao tác này sẽ xóa Team đã chọn. Bạn có thể tùy chọn xóa kèm các Agent và Task liên quan.",
     "conflict_note": "Nếu một mục đang được dùng ở nơi khác, nó sẽ bị đánh dấu xung đột và bỏ chọn mặc định.",
     "agents_section": "Agents",
     "tasks_section": "Tasks",
     "invalid_warning": "Phiên bản Streamlit này không hỗ trợ st.dialog – vui lòng nâng cấp Streamlit.",
-    "not_valid": "Crew này chưa hợp lệ. Vui lòng khắc phục các vấn đề."
+    "not_valid": "Team này chưa hợp lệ. Vui lòng khắc phục các vấn đề."
   },
   "task": {
     "title": "Task",
@@ -128,7 +128,7 @@
       "json": "Tệp JSON",
       "docling": "DocLing (URL hoặc tệp)"
     },
-    "clear_help": "Thao tác này sẽ xóa toàn bộ kho tri thức trong CrewAI và các embedding đã lưu đệm"
+    "clear_help": "Thao tác này sẽ xóa toàn bộ kho tri thức trong TeamAI và các embedding đã lưu đệm"
   },
   "tools": {
     "title": "Công cụ",
@@ -138,14 +138,14 @@
   },
   "crew_run": {
     "title": "Khởi chạy!",
-    "select_crew": "Chọn Crew để chạy",
-    "no_crews": "Chưa có Crew nào được tạo.",
+    "select_crew": "Chọn Team để chạy",
+    "no_crews": "Chưa có Team nào được tạo.",
     "placeholders": "Các biến cần điền:",
-    "run_button": "Chạy Crew!",
-    "stop_button": "Dừng Crew!",
-    "success_stop": "Đã dừng Crew thành công.",
+    "run_button": "Chạy Team!",
+    "stop_button": "Dừng Team!",
+    "success_stop": "Đã dừng Team thành công.",
     "error_stop": "ID luồng (thread) không tồn tại",
-    "running": "Đang chạy Crew...",
+    "running": "Đang chạy Team...",
     "console_output": "Log Console",
     "final_output": "Kết quả cuối cùng",
     "full_output": "Kết quả đầy đủ",
@@ -153,7 +153,7 @@
   },
   "results": {
     "title": "Kết quả",
-    "filter_by_crew": "Lọc theo Crew",
+    "filter_by_crew": "Lọc theo Team",
     "filter_by_date": "Lọc theo ngày",
     "inputs": "Dữ liệu đầu vào",
     "result": "Kết quả",
@@ -164,17 +164,17 @@
   "export": {
     "title": "Nhập / Xuất",
     "export_all": "Xuất toàn bộ ra JSON",
-    "download_all": "Tải xuống JSON toàn bộ Crew",
+    "download_all": "Tải xuống JSON toàn bộ Team",
     "import_json": "Nhập tệp JSON",
     "import_success_full": "Đã nhập thành công tệp JSON toàn bộ cơ sở dữ liệu!",
-    "import_success_crew": "Đã nhập thành công Crew '{name}'!",
-    "import_error": "Định dạng JSON không hợp lệ. Vui lòng tải lên tệp xuất Crew hoặc toàn bộ cơ sở dữ liệu hợp lệ.",
-    "no_crews": "Chưa có Crew nào được tạo.",
-    "select_crew": "Chọn Crew để xuất",
+    "import_success_crew": "Đã nhập thành công Team '{name}'!",
+    "import_error": "Định dạng JSON không hợp lệ. Vui lòng tải lên tệp xuất Team hoặc toàn bộ cơ sở dữ liệu hợp lệ.",
+    "no_crews": "Chưa có Team nào được tạo.",
+    "select_crew": "Chọn Team để xuất",
     "export_singlepage": "Xuất ứng dụng đơn trang",
     "download_app": "Tải xuống ứng dụng đã xuất",
-    "export_crew": "Xuất Crew ra JSON",
-    "download_crew": "Tải xuống JSON của Crew",
+    "export_crew": "Xuất Team ra JSON",
+    "download_crew": "Tải xuống JSON của Team",
     "unknown_tool": "Đã bỏ qua công cụ không xác định '{name}' từ tệp nhập vào."
   },
   "message": {
@@ -191,7 +191,7 @@
   },
   "deploy": {
     "title": "Triển khai",
-    "description": "Triển khai Crew của bạn lên môi trường production",
+    "description": "Triển khai Team của bạn lên môi trường production",
     "deploy_button": "Triển khai ngay",
     "deploying": "Đang triển khai...",
     "deploy_success": "Triển khai thành công!",
@@ -209,10 +209,10 @@
     "auto_mode": "Tự động"
   },
   "warning": {
-    "crew_no_agents": "Crew {name} chưa có Agent nào",
-    "crew_no_tasks": "Crew {name} chưa có Task nào",
-    "crew_no_manager": "Crew {name} chưa thiết lập Manager Agent hoặc Manager LLM cho quy trình phân cấp",
-    "crew_no_planning_llm": "Crew {name} đã bật chế độ lập kế hoạch nhưng chưa chọn Planning LLM",
+    "crew_no_agents": "Team {name} chưa có Agent nào",
+    "crew_no_tasks": "Team {name} chưa có Task nào",
+    "crew_no_manager": "Team {name} chưa thiết lập Manager Agent hoặc Manager LLM cho quy trình phân cấp",
+    "crew_no_planning_llm": "Team {name} đã bật chế độ lập kế hoạch nhưng chưa chọn Planning LLM",
     "parameter_mandatory": "Tham số '{param}' là bắt buộc đối với công cụ '{tool}'"
   },
   "tool": {

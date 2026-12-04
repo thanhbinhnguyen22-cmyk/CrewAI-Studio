@@ -1,11 +1,11 @@
 {
   "language": {
     "select": "Language",
-    "locked_while_running": "Language can't be changed while a crew is running"
+    "locked_while_running": "Language can't be changed while a team is running"
   },
   "page": {
-    "title": "CrewAI Studio",
-    "crews": "Crews",
+    "title": "TeamAI Studio",
+    "crews": "Teams",
     "tools": "Tools",
     "agents": "Agents",
     "tasks": "Tasks",
@@ -17,24 +17,24 @@
   "button": {
     "create_agent": "Create agent",
     "create_task": "Create task",
-    "create_crew": "Create crew",
+    "create_crew": "Create team",
     "create_knowledge": "Create Knowledge Source",
     "save": "Save",
     "edit": "Edit",
     "delete": "Delete",
-    "run": "Run crew!",
-    "stop": "Stop crew!",
+    "run": "Run team!",
+    "stop": "Stop team!",
     "clear_console": "Clear console",
     "download": "Download",
     "upload": "Upload",
     "cancel": "Cancel",
-    "confirm_delete": "Delete crew only",
-    "delete_with_items": "Delete crew + selected items",
+    "confirm_delete": "Delete team only",
+    "delete_with_items": "Delete team + selected items",
     "open_printable": "Open Printable View",
     "open_printable_complete": "Open Printable Complete View",
     "export_json": "Export everything to json",
     "export_singlepage": "Export singlepage app",
-    "export_crew_json": "Export crew to JSON",
+    "export_crew_json": "Export team to JSON",
     "clear_knowledge": "Clear All Knowledge Stores"
   },
   "agent": {
@@ -59,9 +59,9 @@
     "invalid_tool": "Tool {name} is not valid"
   },
   "crew": {
-    "title": "Crew: {name}",
-    "all_crews": "All Crews",
-    "none_defined": "No crews defined yet.",
+    "title": "Team: {name}",
+    "all_crews": "All Teams",
+    "none_defined": "No teams defined yet.",
     "name": "Name (just id, it doesn't affect anything)",
     "process": "Process",
     "process_sequential": "Sequential",
@@ -78,13 +78,13 @@
     "max_requests": "Max req/min",
     "async_tag": "(async)",
     "knowledge_sources": "Knowledge Sources",
-    "confirm_delete_title": "Confirm deleting entire crew",
-    "confirm_delete_message": "This action will delete the selected crew. You can optionally delete its agents and tasks.",
+    "confirm_delete_title": "Confirm deleting entire team",
+    "confirm_delete_message": "This action will delete the selected team. You can optionally delete its agents and tasks.",
     "conflict_note": "If an item is used elsewhere it's marked as a conflict and unchecked by default.",
     "agents_section": "Agents",
     "tasks_section": "Tasks",
     "invalid_warning": "This Streamlit version does not support st.dialog – please upgrade Streamlit.",
-    "not_valid": "This crew is not valid. Please fix the issues."
+    "not_valid": "This team is not valid. Please fix the issues."
   },
   "task": {
     "title": "Task",
@@ -128,7 +128,7 @@
       "json": "JSON File",
       "docling": "DocLing (URL or file)"
     },
-    "clear_help": "This will clear all knowledge stores in CrewAI, removing cached embeddings"
+    "clear_help": "This will clear all knowledge stores in TeamAI, removing cached embeddings"
   },
   "tools": {
     "title": "Tools",
@@ -138,14 +138,14 @@
   },
   "crew_run": {
     "title": "Kickoff!",
-    "select_crew": "Select crew to run",
-    "no_crews": "No crews defined yet.",
+    "select_crew": "Select team to run",
+    "no_crews": "No teams defined yet.",
     "placeholders": "Placeholders to fill in:",
-    "run_button": "Run crew!",
-    "stop_button": "Stop crew!",
-    "success_stop": "Crew stopped successfully.",
+    "run_button": "Run team!",
+    "stop_button": "Stop team!",
+    "success_stop": "Team stopped successfully.",
     "error_stop": "Nonexistent thread id",
-    "running": "Running crew...",
+    "running": "Running team...",
     "console_output": "Console Output",
     "final_output": "Final output",
     "full_output": "Full output",
@@ -153,7 +153,7 @@
   },
   "results": {
     "title": "Results",
-    "filter_by_crew": "Filter by Crew",
+    "filter_by_crew": "Filter by Team",
     "filter_by_date": "Filter by Date",
     "inputs": "Inputs",
     "result": "Result",
@@ -164,17 +164,17 @@
   "export": {
     "title": "Import/export",
     "export_all": "Export everything to json",
-    "download_all": "Download All Crews JSON",
+    "download_all": "Download All Teams JSON",
     "import_json": "Import JSON file",
     "import_success_full": "Full database JSON file imported successfully!",
-    "import_success_crew": "Crew '{name}' imported successfully!",
-    "import_error": "Invalid JSON format. Please upload a valid crew or full database export file.",
-    "no_crews": "No crews defined yet.",
-    "select_crew": "Select crew to export",
+    "import_success_crew": "Team '{name}' imported successfully!",
+    "import_error": "Invalid JSON format. Please upload a valid team or full database export file.",
+    "no_crews": "No teams defined yet.",
+    "select_crew": "Select team to export",
     "export_singlepage": "Export singlepage app",
     "download_app": "Download Exported App",
-    "export_crew": "Export crew to JSON",
-    "download_crew": "Download Crew JSON",
+    "export_crew": "Export team to JSON",
+    "download_crew": "Download Team JSON",
     "unknown_tool": "Skipped unknown tool '{name}' from the imported file."
   },
   "message": {
@@ -191,7 +191,7 @@
   },
   "deploy": {
     "title": "Deploy",
-    "description": "Deploy your crew to production",
+    "description": "Deploy your team to production",
     "deploy_button": "Deploy Now",
     "deploying": "Deploying...",
     "deploy_success": "Deployment successful!",
@@ -209,10 +209,10 @@
     "auto_mode": "Auto"
   },
   "warning": {
-    "crew_no_agents": "Crew {name} has no agents",
-    "crew_no_tasks": "Crew {name} has no tasks",
-    "crew_no_manager": "Crew {name} has no manager agent or manager llm set for hierarchical process",
-    "crew_no_planning_llm": "Crew {name} has planning enabled but no planning LLM selected",
+    "crew_no_agents": "Team {name} has no agents",
+    "crew_no_tasks": "Team {name} has no tasks",
+    "crew_no_manager": "Team {name} has no manager agent or manager llm set for hierarchical process",
+    "crew_no_planning_llm": "Team {name} has planning enabled but no planning LLM selected",
     "parameter_mandatory": "Parameter '{param}' is mandatory for tool '{tool}'"
   },
   "tool": {
