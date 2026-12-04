@@ -14,6 +14,38 @@ from llms import load_secrets_fron_env
 from i18n import t, get_available_languages, get_current_language, set_language, setup_language_selector
 import os
 
+
+def inject_custom_css():
+    st.markdown("""
+        <style>
+        /* Màu nền sidebar */
+        [data-testid="stSidebar"] {
+            background-color: #1e293b !important;
+        }
+
+        /* Canh giữa logo trong sidebar */
+        [data-testid="stSidebar"] img {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Màu nút bấm chính */
+        .stButton > button {
+            background-color: #6c9bc8 !important;
+            color: white !important;
+            border-radius: 8px !important;
+            border: none !important;
+        }
+
+        /* Màu chữ tiêu đề */
+        h1, h2, h3 {
+            color: #e8eaf2 !important;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+
 def pages():
     return {
         t('page.crews'): PageCrews(),
@@ -37,7 +69,7 @@ def load_data():
 
 def draw_sidebar():
     with st.sidebar:
-        st.image("img/crewai_logo.png")
+        st.image("img/crewai_logo.png", width=180)
 
         if 'page' not in ss:
             ss.page = t('page.crews')
@@ -52,6 +84,7 @@ def draw_sidebar():
 
 def main():
     st.set_page_config(page_title=t('page.title'), page_icon="img/favicon.ico", layout="wide")
+    inject_custom_css()
     load_dotenv()
     load_secrets_fron_env()
     if (str(os.getenv('AGENTOPS_ENABLED')).lower() in ['true', '1']) and not ss.get('agentops_failed', False):

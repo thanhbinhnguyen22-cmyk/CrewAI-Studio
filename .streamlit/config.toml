@@ -2,8 +2,8 @@
 gatherUsageStats = false
 
 [theme]
-primaryColor="#f05252"
-backgroundColor="#111111"
-secondaryBackgroundColor="#222222"
-textColor="#dddddd"
+primaryColor="#6c9bc8"
+backgroundColor="#1e293b"
+secondaryBackgroundColor="#2d3748"
+textColor="#e8eaf2"
 base = "dark"
