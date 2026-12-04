@@ -266,7 +266,7 @@ class MyCrew:
         
         if self.edit:
             with st.container(border=True):
-                st.text_input(t("crew.name"), value=self.name, key=name_key, on_change=self.update_name)
+                st.text_input(t("crew.name"), value=self.name, key=name_key, on_change=self.update_name, help=t("crew.help_name"))
                 process_display = {
                     Process.sequential: t("crew.process_sequential"),
                     Process.hierarchical: t("crew.process_hierarchical")
@@ -277,22 +277,23 @@ class MyCrew:
                     index=[Process.sequential, Process.hierarchical].index(self.process),
                     format_func=lambda x: process_display[x],
                     key=process_key,
-                    on_change=self.update_process
+                    on_change=self.update_process,
+                    help=t("crew.help_process")
                 )
-                st.multiselect(t("crew.agents"), options=[agent.role for agent in ss.agents], default=[agent.role for agent in self.agents], key=agents_key, on_change=self.update_agents)
+                st.multiselect(t("crew.agents"), options=[agent.role for agent in ss.agents], default=[agent.role for agent in self.agents], key=agents_key, on_change=self.update_agents, help=t("crew.help_agents"))
                 # Filter tasks by selected agents
                 available_tasks = [task for task in ss.tasks if task.agent and task.agent.id in [agent.id for agent in self.agents]]
                 available_task_ids = [task.id for task in available_tasks]
                 default_task_ids = [task.id for task in self.tasks if task.id in available_task_ids]
-                st.multiselect(t("crew.tasks"), options=available_task_ids, default=default_task_ids, format_func=lambda x: next(task.description for task in ss.tasks if task.id == x), key=tasks_key, on_change=self.update_tasks)
-                st.selectbox(t("crew.manager_llm"), options=["None"] + llm_providers_and_models(), index=0 if self.manager_llm is None else llm_providers_and_models().index(self.manager_llm) + 1, key=manager_llm_key, on_change=self.update_manager_llm, disabled=(self.process != Process.hierarchical))
-                st.selectbox(t("crew.manager_agent"), options=["None"] + [agent.role for agent in ss.agents], index=0 if self.manager_agent is None else [agent.role for agent in ss.agents].index(self.manager_agent.role) + 1, key=manager_agent_key, on_change=self.update_manager_agent, disabled=(self.process != Process.hierarchical))
-                st.checkbox(t("crew.verbose"), value=self.verbose, key=verbose_key, on_change=self.update_verbose)
-                st.checkbox(t("crew.memory"), value=self.memory, key=memory_key, on_change=self.update_memory)
-                st.checkbox(t("crew.cache"), value=self.cache, key=cache_key, on_change=self.update_cache)
-                st.checkbox(t("crew.planning"), value=self.planning, key=planning_key, on_change=self.update_planning)
-                st.selectbox(t("crew.planning_llm"), options=["None"] + llm_providers_and_models(), index=0 if self.planning_llm is None else llm_providers_and_models().index(self.planning_llm) + 1, key=planning_llm_key, on_change=self.update_planning_llm, disabled=not self.planning)
-                st.number_input(t("crew.max_requests"), value=self.max_rpm, key=max_rpm_key, on_change=self.update_max_rpm)  
+                st.multiselect(t("crew.tasks"), options=available_task_ids, default=default_task_ids, format_func=lambda x: next(task.description for task in ss.tasks if task.id == x), key=tasks_key, on_change=self.update_tasks, help=t("crew.help_tasks"))
+                st.selectbox(t("crew.manager_llm"), options=["None"] + llm_providers_and_models(), index=0 if self.manager_llm is None else llm_providers_and_models().index(self.manager_llm) + 1, key=manager_llm_key, on_change=self.update_manager_llm, disabled=(self.process != Process.hierarchical), help=t("crew.help_manager_llm"))
+                st.selectbox(t("crew.manager_agent"), options=["None"] + [agent.role for agent in ss.agents], index=0 if self.manager_agent is None else [agent.role for agent in ss.agents].index(self.manager_agent.role) + 1, key=manager_agent_key, on_change=self.update_manager_agent, disabled=(self.process != Process.hierarchical), help=t("crew.help_manager_agent"))
+                st.checkbox(t("crew.verbose"), value=self.verbose, key=verbose_key, on_change=self.update_verbose, help=t("crew.help_verbose"))
+                st.checkbox(t("crew.memory"), value=self.memory, key=memory_key, on_change=self.update_memory, help=t("crew.help_memory"))
+                st.checkbox(t("crew.cache"), value=self.cache, key=cache_key, on_change=self.update_cache, help=t("crew.help_cache"))
+                st.checkbox(t("crew.planning"), value=self.planning, key=planning_key, on_change=self.update_planning, help=t("crew.help_planning"))
+                st.selectbox(t("crew.planning_llm"), options=["None"] + llm_providers_and_models(), index=0 if self.planning_llm is None else llm_providers_and_models().index(self.planning_llm) + 1, key=planning_llm_key, on_change=self.update_planning_llm, disabled=not self.planning, help=t("crew.help_planning_llm"))
+                st.number_input(t("crew.max_requests"), value=self.max_rpm, key=max_rpm_key, on_change=self.update_max_rpm, help=t("crew.help_max_requests"))  
                 # for some reason knowledge sources for crews are not working, use the knowledge sources in the agents instead
                 # if 'knowledge_sources' in ss and len(ss.knowledge_sources) > 0:
                 #     knowledge_source_options = [ks.id for ks in ss.knowledge_sources]

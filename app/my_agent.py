@@ -96,22 +96,23 @@ class MyAgent:
         if self.edit:
             with st.expander(t('agent.title', role=self.role), expanded=True):
                 with st.form(key=form_key):
-                    self.role = st.text_input(t('agent.role'), value=self.role)
-                    self.backstory = st.text_area(t('agent.backstory'), value=self.backstory)
-                    self.goal = st.text_area(t('agent.goal'), value=self.goal)
-                    self.allow_delegation = st.checkbox(t('agent.allow_delegation'), value=self.allow_delegation)
-                    self.verbose = st.checkbox(t('agent.verbose'), value=self.verbose)
-                    self.cache = st.checkbox(t('agent.cache'), value=self.cache)
-                    self.llm_provider_model = st.selectbox(t('agent.llm_provider'), options=llm_providers_and_models(), index=llm_providers_and_models().index(self.llm_provider_model))
-                    self.temperature = st.slider(t('agent.temperature'), value=self.temperature, min_value=0.0, max_value=1.0)
-                    self.max_iter = st.number_input(t('agent.max_iterations'), value=self.max_iter, min_value=1, max_value=100)                    
+                    self.role = st.text_input(t('agent.role'), value=self.role, help=t('agent.help_role'))
+                    self.backstory = st.text_area(t('agent.backstory'), value=self.backstory, help=t('agent.help_backstory'))
+                    self.goal = st.text_area(t('agent.goal'), value=self.goal, help=t('agent.help_goal'))
+                    self.allow_delegation = st.checkbox(t('agent.allow_delegation'), value=self.allow_delegation, help=t('agent.help_allow_delegation'))
+                    self.verbose = st.checkbox(t('agent.verbose'), value=self.verbose, help=t('agent.help_verbose'))
+                    self.cache = st.checkbox(t('agent.cache'), value=self.cache, help=t('agent.help_cache'))
+                    self.llm_provider_model = st.selectbox(t('agent.llm_provider'), options=llm_providers_and_models(), index=llm_providers_and_models().index(self.llm_provider_model), help=t('agent.help_llm_provider'))
+                    self.temperature = st.slider(t('agent.temperature'), value=self.temperature, min_value=0.0, max_value=1.0, help=t('agent.help_temperature'))
+                    self.max_iter = st.number_input(t('agent.max_iterations'), value=self.max_iter, min_value=1, max_value=100, help=t('agent.help_max_iterations')) 
                     enabled_tools = [tool for tool in ss.tools]
                     tools_key = f"{self.id}_tools_{key}" if key else f"{self.id}_tools"
                     selected_tools = st.multiselect(
                         t('agent.tools'),
                         [self.get_tool_display_name(tool) for tool in enabled_tools],
                         default=[self.get_tool_display_name(tool) for tool in self.tools],
-                        key=tools_key
+                        key=tools_key,
+                        help=t('agent.help_tools')
                     )
                     if 'knowledge_sources' in ss and len(ss.knowledge_sources) > 0:
                         knowledge_source_options = [ks.id for ks in ss.knowledge_sources]
@@ -135,7 +136,8 @@ class MyAgent:
                             options=knowledge_source_options,
                             default=valid_knowledge_sources,
                             format_func=lambda x: knowledge_source_labels.get(x, "Unknown"),
-                            key=ks_key
+                            key=ks_key,
+                            help=t('agent.help_knowledge_sources')
                         )
                         self.knowledge_source_ids = selected_knowledge_sources
                     submitted = st.form_submit_button(t('button.save'))

@@ -161,7 +161,7 @@ class MyKnowledgeSource:
                 st.subheader(f"{t('knowledge.title')}: {self.name}")
 
                 # Name and type are outside the form to trigger immediate updates
-                self.name = st.text_input(t("knowledge.name"), value=self.name, key=f"name_{self.id}")
+                self.name = st.text_input(t("knowledge.name"), value=self.name, key=f"name_{self.id}", help=t("knowledge.help_name"))
 
                 prev_type = self.source_type
                 self.source_type = st.selectbox(
@@ -169,7 +169,8 @@ class MyKnowledgeSource:
                     options=list(source_types.keys()),
                     format_func=lambda x: source_types[x],
                     index=list(source_types.keys()).index(self.source_type),
-                    key=f"type_{self.id}"
+                    key=f"type_{self.id}",
+                    help=t("knowledge.help_source_type")
                 )
                 
                 # If type changed, save immediately to trigger rerender
@@ -180,7 +181,7 @@ class MyKnowledgeSource:
                 # Create the form for the rest of the fields
                 with st.form(key=f'form_{self.id}' if key is None else key):
                     if self.source_type == "string":
-                        self.content = st.text_area(t("knowledge.content_preview"), value=self.content, height=200)
+                        self.content = st.text_area(t("knowledge.content_preview"), value=self.content, height=200, help=t("knowledge.help_content"))
                     else:
                         self.source_path = st.text_input(
                             t("knowledge.source_path"),

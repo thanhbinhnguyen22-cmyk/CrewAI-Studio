@@ -23,13 +23,15 @@ class PageResults:
                 t("results.filter_by_crew"),
                 options=list(set(r.crew_name for r in ss.results)),
                 default=[],
-                key="crew_filter"
+                key="crew_filter",
+                help=t("results.help_filter_by_crew")
             )
         with col2:
             date_filter = st.date_input(
                 t("results.filter_by_date"),
                 value=None,
-                key="date_filter"
+                key="date_filter",
+                help=t("results.help_filter_by_date")
             )
 
         # Apply filters

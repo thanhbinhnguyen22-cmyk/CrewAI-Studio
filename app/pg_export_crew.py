@@ -875,7 +875,7 @@ streamlit run app.py --server.headless true
         st.subheader(self.name)
 
         # Full JSON Export Button
-        if st.button(t("export.export_all")):
+        if st.button(t("export.export_all"), help=t("export.help_export_all")):
             current_datetime = datetime.now().strftime("%Y%m%d_%H%M%S")
             file_path = f"all_crews_{current_datetime}.json"
             db_utils.export_to_json(file_path)
@@ -888,7 +888,7 @@ streamlit run app.py --server.headless true
                 )
 
         # JSON Import Button
-        uploaded_file = st.file_uploader(t("export.import_json"), type="json")
+        uploaded_file = st.file_uploader(t("export.import_json"), type="json", help=t("export.help_import_json"))
         if uploaded_file is not None:
             json_data = json.load(uploaded_file)
 
@@ -909,7 +909,7 @@ streamlit run app.py --server.headless true
             crew_names = [crew.name for crew in ss.crews]
             selected_crew_name = st.selectbox(t("export.select_crew"), crew_names)
 
-            if st.button(t("export.export_singlepage")):
+            if st.button(t("export.export_singlepage"), help=t("export.help_export_singlepage")):
                 zip_path = self.create_export(selected_crew_name)
                 with open(zip_path, "rb") as fp:
                     st.download_button(
@@ -918,7 +918,7 @@ streamlit run app.py --server.headless true
                         file_name=f"{selected_crew_name}_app.zip",
                         mime="application/zip"
                     )
-            if st.button(t("export.export_crew")):
+            if st.button(t("export.export_crew"), help=t("export.help_export_crew")):
                 selected_crew = next((crew for crew in ss.crews if crew.name == selected_crew_name), None)
                 if selected_crew:
                     crew_json = self.export_crew_to_json(selected_crew)

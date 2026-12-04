@@ -123,7 +123,8 @@ class PageCrewRun:
             label=t("crew_run.select_crew"),
             options=[crew.name for crew in ss.crews],
             index=0 if ss.selected_crew_name is None else [crew.name for crew in ss.crews].index(ss.selected_crew_name) if ss.selected_crew_name in [crew.name for crew in ss.crews] else 0,
-            disabled=ss.running
+            disabled=ss.running,
+            help=t("crew_run.help_select_crew")
         )
 
         if selected_crew_name != ss.selected_crew_name:
@@ -141,7 +142,7 @@ class PageCrewRun:
             self.control_buttons(selected_crew)
 
     def control_buttons(self, selected_crew):
-        if st.button(t('crew_run.run_button'), disabled=not selected_crew.is_valid() or ss.running):
+        if st.button(t('crew_run.run_button'), disabled=not selected_crew.is_valid() or ss.running, help=t('crew_run.help_run_button')):
             inputs = {key.split('_')[1]: value for key, value in ss.placeholders.items()}
             ss.result = None
             
@@ -170,7 +171,7 @@ class PageCrewRun:
             ss.running = True            
             st.rerun()
 
-        if st.button(t('crew_run.stop_button'), disabled=not ss.running):
+        if st.button(t('crew_run.stop_button'), disabled=not ss.running, help=t('crew_run.help_stop_button')):
             self.force_stop_thread(ss.crew_thread)
             if hasattr(ss, 'console_capture'):
                 ss.console_capture.stop()

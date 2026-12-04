@@ -35,7 +35,18 @@
     "export_json": "Xuất toàn bộ ra JSON",
     "export_singlepage": "Xuất ứng dụng đơn trang",
     "export_crew_json": "Xuất Team ra JSON",
-    "clear_knowledge": "Xóa toàn bộ kho tri thức"
+    "clear_knowledge": "Xóa toàn bộ kho tri thức",
+    "help_save": "Lưu thay đổi cho mục này",
+    "help_edit": "Vào chế độ chỉnh sửa cho mục này",
+    "help_delete": "Xóa mục này vĩnh viễn",
+    "help_create_agent": "Tạo Agent mới",
+    "help_create_task": "Tạo Task mới",
+    "help_create_crew": "Tạo Crew mới",
+    "help_create_knowledge": "Tạo nguồn tri thức mới",
+    "help_run": "Chạy Crew được chọn",
+    "help_stop": "Dừng Crew đang chạy",
+    "help_export_json": "Xuất toàn bộ ra JSON",
+    "help_export_singlepage": "Xuất ứng dụng đơn trang"
   },
   "agent": {
     "title": "Agent: {role}",
@@ -56,7 +67,18 @@
     "default_role": "Chuyên viên nghiên cứu cao cấp",
     "default_backstory": "Được thúc đẩy bởi sự tò mò, bạn luôn đi đầu trong đổi mới, sẵn sàng khám phá và chia sẻ tri thức có thể thay đổi thế giới.",
     "default_goal": "Khám phá các công nghệ đột phá trong lĩnh vực AI",
-    "invalid_tool": "Công cụ {name} không hợp lệ"
+    "invalid_tool": "Công cụ {name} không hợp lệ",
+    "help_role": "Vai trò/chức vụ của Agent (ví dụ: Nghiên cứu viên cao cấp, Người viết nội dung)",
+    "help_backstory": "Lịch sử và bối cảnh định hình cách Agent suy nghĩ và hành động",
+    "help_goal": "Mục tiêu mà Agent này đang cố gắng đạt được",
+    "help_allow_delegation": "Cho phép Agent này ủy quyền nhiệm vụ cho các Agent khác trong Crew",
+    "help_verbose": "Hiển thị chi tiết quy trình suy nghĩ từng bước của Agent",
+    "help_cache": "Lưu cache kết quả của Agent để không chạy lại input trùng lặp",
+    "help_llm_provider": "Chọn nhà cung cấp LLM và model cho Agent này",
+    "help_temperature": "Mức độ sáng tạo: 0 = chính xác/sự thật, 1 = sáng tạo/ngẫu nhiên",
+    "help_max_iterations": "Số vòng lặp tối đa Agent có thể thực hiện mỗi nhiệm vụ",
+    "help_tools": "Chọn công cụ mà Agent này được phép sử dụng",
+    "help_knowledge_sources": "Chọn nguồn tri thức cung cấp thông tin bên ngoài cho Agent này"
   },
   "crew": {
     "title": "Team: {name}",
@@ -84,7 +106,19 @@
     "agents_section": "Agents",
     "tasks_section": "Tasks",
     "invalid_warning": "Phiên bản Streamlit này không hỗ trợ st.dialog – vui lòng nâng cấp Streamlit.",
-    "not_valid": "Team này chưa hợp lệ. Vui lòng khắc phục các vấn đề."
+    "not_valid": "Team này chưa hợp lệ. Vui lòng khắc phục các vấn đề.",
+    "help_name": "Tên Crew (chỉ là định danh, không ảnh hưởng chức năng)",
+    "help_process": "Tuần tự: các nhiệm vụ chạy lần lượt. Phân cấp: cần quản lý để phối hợp nhiệm vụ",
+    "help_agents": "Chọn các Agent thuộc về Crew này",
+    "help_tasks": "Chọn các nhiệm vụ thuộc về Crew (chỉ hiển thị nhiệm vụ của Agent đã chọn)",
+    "help_manager_llm": "LLM dùng để quản lý và phối hợp (bắt buộc khi quy trình phân cấp)",
+    "help_manager_agent": "Agent dùng làm quản lý để phối hợp (bắt buộc khi quy trình phân cấp)",
+    "help_verbose": "Hiển thị chi tiết nhật ký thực thi của Crew",
+    "help_memory": "Cho phép Crew ghi nhớ bối cảnh giữa các lần chạy",
+    "help_cache": "Lưu cache kết quả để không chạy lại nhiệm vụ trùng lặp",
+    "help_planning": "Bật chế độ lập kế hoạch để Crew tự tạo và điều chỉnh kế hoạch nhiệm vụ",
+    "help_planning_llm": "LLM dùng để tạo và điều chỉnh kế hoạch nhiệm vụ",
+    "help_max_requests": "Số lượng yêu cầu tối đa mỗi phút tới LLM"
   },
   "task": {
     "title": "Task",
@@ -96,7 +130,13 @@
     "agent": "Agent",
     "async_execution": "Thực thi bất đồng bộ",
     "context_async": "Ngữ cảnh từ các Task bất đồng bộ",
-    "context_sync": "Ngữ cảnh từ các Task đồng bộ"
+    "context_sync": "Ngữ cảnh từ các Task đồng bộ",
+    "help_description": "Mô tả chi tiết nhiệm vụ này cần hoàn thành gì",
+    "help_expected_output": "Kết quả mong đợi sau khi hoàn thành nhiệm vụ (định dạng đầu ra)",
+    "help_agent": "Chọn Agent phụ trách nhiệm vụ này",
+    "help_async_execution": "Thực thi bất đồng bộ (không chờ xong nhiệm vụ)",
+    "help_context_async": "Các Task bất đồng bộ có đầu ra được dùng làm ngữ cảnh",
+    "help_context_sync": "Các Task đồng bộ có đầu ra được dùng làm ngữ cảnh"
   },
   "knowledge": {
     "title": "Kho tri thức",
@@ -128,7 +168,13 @@
       "json": "Tệp JSON",
       "docling": "DocLing (URL hoặc tệp)"
     },
-    "clear_help": "Thao tác này sẽ xóa toàn bộ kho tri thức trong TeamAI và các embedding đã lưu đệm"
+    "clear_help": "Thao tác này sẽ xóa toàn bộ kho tri thức trong TeamAI và các embedding đã lưu đệm",
+    "help_name": "Tên nguồn tri thức",
+    "help_source_type": "Loại nguồn: văn bản, tệp, PDF, CSV, Excel, JSON, hoặc URL DocLing",
+    "help_content": "Nội dung văn bản thuần cho nguồn tri thức này",
+    "help_source_path": "Đường dẫn tệp tương đối so với thư mục 'knowledge', hoặc URL cho DocLing",
+    "help_chunk_size": "Kích thước tối đa của mỗi đoạn văn bản (mặc định: 4000)",
+    "help_chunk_overlap": "Phần chồng lấp giữa các đoạn liền kề (mặc định: 200)"
   },
   "tools": {
     "title": "Công cụ",
@@ -149,7 +195,10 @@
     "console_output": "Log Console",
     "final_output": "Kết quả cuối cùng",
     "full_output": "Kết quả đầy đủ",
-    "tasks_results": "Kết quả từng Task"
+    "tasks_results": "Kết quả từng Task",
+    "help_select_crew": "Chọn Crew để chạy",
+    "help_run_button": "Bắt đầu chạy Crew được chọn",
+    "help_stop_button": "Dừng Crew đang chạy"
   },
   "results": {
     "title": "Kết quả",
@@ -159,7 +208,9 @@
     "result": "Kết quả",
     "rendered": "Đã hiển thị",
     "raw": "Dữ liệu thô",
-    "rendered_complete": "Hiển thị đầy đủ"
+    "rendered_complete": "Hiển thị đầy đủ",
+    "help_filter_by_crew": "Lọc kết quả theo một hoặc nhiều Crew",
+    "help_filter_by_date": "Lọc kết quả theo một ngày cụ thể"
   },
   "export": {
     "title": "Nhập / Xuất",
@@ -175,7 +226,11 @@
     "download_app": "Tải xuống ứng dụng đã xuất",
     "export_crew": "Xuất Team ra JSON",
     "download_crew": "Tải xuống JSON của Team",
-    "unknown_tool": "Đã bỏ qua công cụ không xác định '{name}' từ tệp nhập vào."
+    "unknown_tool": "Đã bỏ qua công cụ không xác định '{name}' từ tệp nhập vào.",
+    "help_export_all": "Xuất toàn bộ Crew và dữ liệu ra tệp JSON",
+    "help_import_json": "Nhập tệp JSON đã xuất trước đó",
+    "help_export_singlepage": "Xuất ứng dụng Streamlit độc lập cho Crew này",
+    "help_export_crew": "Xuất một Crew ra tệp JSON"
   },
   "message": {
     "success": "Thành công!",

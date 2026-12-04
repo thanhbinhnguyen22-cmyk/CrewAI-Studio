@@ -35,7 +35,18 @@
     "export_json": "Export everything to json",
     "export_singlepage": "Export singlepage app",
     "export_crew_json": "Export team to JSON",
-    "clear_knowledge": "Clear All Knowledge Stores"
+    "clear_knowledge": "Clear All Knowledge Stores",
+    "help_save": "Save changes to this item",
+    "help_edit": "Enter edit mode for this item",
+    "help_delete": "Delete this item permanently",
+    "help_create_agent": "Create a new agent",
+    "help_create_task": "Create a new task",
+    "help_create_crew": "Create a new team",
+    "help_create_knowledge": "Create a new knowledge source",
+    "help_run": "Run the selected team",
+    "help_stop": "Stop the running team",
+    "help_export_json": "Export everything to JSON",
+    "help_export_singlepage": "Export a standalone app"
   },
   "agent": {
     "title": "Agent: {role}",
@@ -56,7 +67,18 @@
     "default_role": "Senior Researcher",
     "default_backstory": "Driven by curiosity, you're at the forefront of innovation, eager to explore and share knowledge that could change the world.",
     "default_goal": "Uncover groundbreaking technologies in AI",
-    "invalid_tool": "Tool {name} is not valid"
+    "invalid_tool": "Tool {name} is not valid",
+    "help_role": "The role/title of this agent (e.g. Senior Researcher, Content Writer)",
+    "help_backstory": "Background and context that shapes how the agent thinks and behaves",
+    "help_goal": "The objective this agent is trying to achieve",
+    "help_allow_delegation": "Allow this agent to delegate tasks to other agents in the team",
+    "help_verbose": "Show detailed step-by-step thinking process of the agent",
+    "help_cache": "Cache agent results to avoid re-running identical inputs",
+    "help_llm_provider": "Select the LLM provider and model for this agent",
+    "help_temperature": "Creativity level: 0 = deterministic/factual, 1 = creative/random",
+    "help_max_iterations": "Maximum number of iterations the agent can perform per task",
+    "help_tools": "Select tools this agent is allowed to use",
+    "help_knowledge_sources": "Select knowledge sources to provide external information to this agent"
   },
   "crew": {
     "title": "Team: {name}",
@@ -84,7 +106,19 @@
     "agents_section": "Agents",
     "tasks_section": "Tasks",
     "invalid_warning": "This Streamlit version does not support st.dialog – please upgrade Streamlit.",
-    "not_valid": "This team is not valid. Please fix the issues."
+    "not_valid": "This team is not valid. Please fix the issues.",
+    "help_name": "Team name (just an identifier, does not affect functionality)",
+    "help_process": "Sequential: tasks run one after another. Hierarchical: requires a manager to coordinate tasks",
+    "help_agents": "Select which agents belong to this team",
+    "help_tasks": "Select which tasks belong to this team (only tasks assigned to selected agents are shown)",
+    "help_manager_llm": "LLM used by the manager to coordinate tasks (required for hierarchical process)",
+    "help_manager_agent": "Agent used as manager to coordinate tasks (required for hierarchical process)",
+    "help_verbose": "Show detailed execution logs for this team",
+    "help_memory": "Allow the team to remember context across runs",
+    "help_cache": "Cache results to avoid re-running identical tasks",
+    "help_planning": "Enable planning mode so the team can create and adjust its own task plan",
+    "help_planning_llm": "LLM used for creating and adjusting the task plan",
+    "help_max_requests": "Maximum number of requests per minute to the LLM"
   },
   "task": {
     "title": "Task",
@@ -96,7 +130,13 @@
     "agent": "Agent",
     "async_execution": "Async execution",
     "context_async": "Context from async tasks",
-    "context_sync": "Context from sync tasks"
+    "context_sync": "Context from sync tasks",
+    "help_description": "Detailed description of what this task should accomplish",
+    "help_expected_output": "What the completed task should produce (the output format)",
+    "help_agent": "Select which agent is responsible for this task",
+    "help_async_execution": "Run this task asynchronously (without waiting for completion)",
+    "help_context_async": "Async tasks whose output will be used as context for this task",
+    "help_context_sync": "Sync tasks whose output will be used as context for this task"
   },
   "knowledge": {
     "title": "Knowledge",
@@ -128,7 +168,13 @@
       "json": "JSON File",
       "docling": "DocLing (URL or file)"
     },
-    "clear_help": "This will clear all knowledge stores in TeamAI, removing cached embeddings"
+    "clear_help": "This will clear all knowledge stores in TeamAI, removing cached embeddings",
+    "help_name": "Name of this knowledge source",
+    "help_source_type": "Type of source: text, file, PDF, CSV, Excel, JSON, or DocLing URL",
+    "help_content": "Plain text content for this knowledge source",
+    "help_source_path": "File path relative to the 'knowledge' folder, or a URL for DocLing",
+    "help_chunk_size": "Maximum size of each text chunk (default: 4000)",
+    "help_chunk_overlap": "Overlap between adjacent chunks (default: 200)"
   },
   "tools": {
     "title": "Tools",
@@ -149,7 +195,10 @@
     "console_output": "Console Output",
     "final_output": "Final output",
     "full_output": "Full output",
-    "tasks_results": "Tasks results"
+    "tasks_results": "Tasks results",
+    "help_select_crew": "Select which team to run",
+    "help_run_button": "Start running the selected team",
+    "help_stop_button": "Stop the currently running team"
   },
   "results": {
     "title": "Results",
@@ -159,7 +208,9 @@
     "result": "Result",
     "rendered": "Rendered",
     "raw": "Raw",
-    "rendered_complete": "Rendered Complete"
+    "rendered_complete": "Rendered Complete",
+    "help_filter_by_crew": "Filter results by one or more teams",
+    "help_filter_by_date": "Filter results by a specific date"
   },
   "export": {
     "title": "Import/export",
@@ -175,7 +226,11 @@
     "download_app": "Download Exported App",
     "export_crew": "Export team to JSON",
     "download_crew": "Download Team JSON",
-    "unknown_tool": "Skipped unknown tool '{name}' from the imported file."
+    "unknown_tool": "Skipped unknown tool '{name}' from the imported file.",
+    "help_export_all": "Export all teams and data to a JSON file",
+    "help_import_json": "Import a previously exported JSON file",
+    "help_export_singlepage": "Export a standalone Streamlit app for this team",
+    "help_export_crew": "Export a single team to JSON"
   },
   "message": {
     "success": "Success!",

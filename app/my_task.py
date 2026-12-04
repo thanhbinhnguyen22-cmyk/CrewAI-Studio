@@ -59,12 +59,12 @@ class MyTask:
         if self.edit:
             with st.expander(expander_title, expanded=True):
                 with st.form(key=f'form_{self.id}' if key is None else key):
-                    self.description = st.text_area(t("task.description"), value=self.description)
-                    self.expected_output = st.text_area(t("task.expected_output"), value=self.expected_output)
-                    self.agent = st.selectbox(t("task.agent"), options=ss.agents, format_func=lambda x: x.role, index=0 if self.agent is None else agent_options.index(self.agent.role))
-                    self.async_execution = st.checkbox(t("task.async_execution"), value=self.async_execution)
-                    self.context_from_async_tasks_ids = st.multiselect(t("task.context_async"), options=[task.id for task in ss.tasks if task.async_execution], default=self.context_from_async_tasks_ids, format_func=lambda x: [task.description[:120] for task in ss.tasks if task.id == x][0])
-                    self.context_from_sync_tasks_ids = st.multiselect(t("task.context_sync"), options=[task.id for task in ss.tasks if not task.async_execution], default=self.context_from_sync_tasks_ids, format_func=lambda x: [task.description[:120] for task in ss.tasks if task.id == x][0])
+                    self.description = st.text_area(t("task.description"), value=self.description, help=t("task.help_description"))
+                    self.expected_output = st.text_area(t("task.expected_output"), value=self.expected_output, help=t("task.help_expected_output"))
+                    self.agent = st.selectbox(t("task.agent"), options=ss.agents, format_func=lambda x: x.role, index=0 if self.agent is None else agent_options.index(self.agent.role), help=t("task.help_agent"))
+                    self.async_execution = st.checkbox(t("task.async_execution"), value=self.async_execution, help=t("task.help_async_execution"))
+                    self.context_from_async_tasks_ids = st.multiselect(t("task.context_async"), options=[task.id for task in ss.tasks if task.async_execution], default=self.context_from_async_tasks_ids, format_func=lambda x: [task.description[:120] for task in ss.tasks if task.id == x][0], help=t("task.help_context_async"))
+                    self.context_from_sync_tasks_ids = st.multiselect(t("task.context_sync"), options=[task.id for task in ss.tasks if not task.async_execution], default=self.context_from_sync_tasks_ids, format_func=lambda x: [task.description[:120] for task in ss.tasks if task.id == x][0], help=t("task.help_context_sync"))
                     submitted = st.form_submit_button(t("button.save"))
                     if submitted:
                         self.set_editable(False)
